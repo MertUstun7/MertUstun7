@@ -1,5 +1,5 @@
 <p>
-  <img src="assets/pose-banner.svg" width="100%" alt="Mert Üstün, AI Engineer working in machine learning and computer vision. A pose estimator traces a sprinter’s joints.">
+  <img src="assets/pose-banner.svg" width="100%" alt="Mert Üstün, AI Engineer. A sprinter’s pose transforms into text with attention arcs, then a neural network.">
 </p>
 
 <p align="center">
