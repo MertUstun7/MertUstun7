@@ -1,162 +1,104 @@
-<p align="center">
-  <img src="assets/profile-banner.svg" alt="Mert Üstün — AI Engineer" width="100%" />
+<p>
+  <img src="assets/pose-banner.svg" width="100%" alt="Mert Üstün, AI Engineer working in machine learning and computer vision. A pose estimator traces a sprinter’s joints.">
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/mert-ustun/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="mailto:mertustun033@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
-  <a href="https://pupilaction.com.tr"><img src="https://img.shields.io/badge/PupilAction-Live_Product-7C3AED?style=for-the-badge&logo=safari&logoColor=white" alt="PupilAction" /></a>
-  <a href="https://apps.apple.com/tr/app/pupilaction/id6761028316"><img src="https://img.shields.io/badge/App_Store-View_App-0D96F6?style=for-the-badge&logo=appstore&logoColor=white" alt="PupilAction on the App Store" /></a>
+  <a href="https://www.linkedin.com/in/mert-ustun/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="mailto:mertustun033@gmail.com">Email</a> &nbsp;·&nbsp;
+  Mersin, Türkiye
 </p>
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=MertUstun7&label=Profile%20views&color=0ea5e9&style=flat" alt="Profile views" />
-  <img src="https://img.shields.io/badge/Location-Mersin%2C%20Türkiye-64748B?style=flat&logo=googlemaps&logoColor=white" alt="Location" />
+I work on **computer vision** and **multimodal machine learning**. I’m currently building an AI agent that inspects drone images of solar panels, identifies faults and suggests repairs.
+
+## Can a model recognize emotion without seeing a face?
+
+For my **TÜBİTAK 2209-A** research project, I masked faces and trained a model to classify seven emotions using body appearance, pose and scene context. It reached **90.06% accuracy** on the official CAER-S test set.
+
+<p>
+  <img src="assets/emotion.svg" width="100%" alt="A Transformer combines body, pose and scene features to predict one of seven emotion classes.">
 </p>
 
-## About me
+<details>
+<summary>How the model combines visual cues</summary>
 
-I am an **AI Engineer** focused on building complete AI systems—from model research and evaluation to APIs, containers, automated testing, CI/CD, and production deployment.
+ConvNeXt-Base and CLIP ViT-B/16 extract visual features. MediaPipe locates body landmarks. I trained a Transformer in PyTorch to combine these signals and predict the emotion label.
 
-My work is centered on **multimodal deep learning**, **computer vision**, and **LLM/RAG systems**. I enjoy turning technically ambitious ideas into reliable products that people can actually use.
+</details>
 
-- Building privacy-aware multimodal models with **PyTorch**, **ConvNeXt**, **CLIP**, and **Transformer fusion**
-- Designing hybrid retrieval pipelines with **BGE-M3**, **BM25**, **CrossEncoder reranking**, and vector databases
-- Serving AI workloads through **FastAPI**, **WebSocket**, **SSE**, and containerized microservices
-- Improving reliability with structured output, validation, safety layers, automated tests, and CI/CD
+### More computer vision projects
 
-## Impact at a glance
+- **[Image segmentation](https://github.com/MertUstun7/image_segmentation_methods)** compares classical and deep learning methods in a web app.
+- **[Human action classification](https://github.com/MertUstun7/CNN-Human-Action-Classification)** uses Grad-CAM to show which parts of an image influenced a CNN’s prediction.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Faceless_Emotion_Recognition-90.06%25_Accuracy-22C55E?style=for-the-badge" alt="90.06 percent accuracy" />
-  <img src="https://img.shields.io/badge/FastAPI_Microservices-15-0EA5E9?style=for-the-badge&logo=fastapi&logoColor=white" alt="15 FastAPI microservices" />
-  <img src="https://img.shields.io/badge/REST_%26_Streaming_Endpoints-28-8B5CF6?style=for-the-badge" alt="28 REST and streaming endpoints" />
-  <img src="https://img.shields.io/badge/Product_Test_Scenarios-142-F59E0B?style=for-the-badge&logo=pytest&logoColor=white" alt="142 test scenarios" />
-  <img src="https://img.shields.io/badge/Computer_Engineering_GPA-3.76%2F4.00-EC4899?style=for-the-badge" alt="GPA 3.76 out of 4.00" />
+## Applied AI
+
+### [RAG-MU](https://github.com/MertUstun7/RAG-MU) · Local document search
+
+RAG-MU answers questions about documents and returns figures from the relevant pages. Both the language and vision models run locally.
+
+<details>
+<summary>How RAG-MU finds passages and figures</summary>
+
+<p>
+  <img src="assets/rag-mu.svg" width="100%" alt="Two searches return up to 20 passages each. A cross-encoder selects five, then the system retrieves the figures on those pages.">
 </p>
 
-## Featured work
+[Hybrid search](https://github.com/MertUstun7/RAG-MU/tree/main/vector_database) combines BGE-M3 embeddings with BM25 keyword matches. A cross-encoder picks the five most relevant passages. Qwen2.5-VL [captions the figures](https://github.com/MertUstun7/RAG-MU/tree/main/image_captioning).
+
+</details>
+
+### [PupilAction](https://pupilaction.com.tr) · Interactive stories
+
+Children choose what happens next in an illustrated, narrated story. I built the story generation engine, backend and database.
+
+[App Store](https://apps.apple.com/tr/app/pupilaction/id6761028316) · [Google Play](https://play.google.com/store/apps/details?id=com.pupilaction.app)
+
+<details>
+<summary>How a choice becomes a new scene</summary>
+
+<p>
+  <img src="assets/pupilaction.svg" width="100%" alt="A branching story follows a child’s choices from a house through a forest to a boat and a castle.">
+</p>
+
+LangGraph keeps track of earlier choices and checks each scene for safety and continuity. FLUX generates the illustrations and Gemini TTS narrates the story.
+
+</details>
+
+### [Task tracking system](https://github.com/MertUstun7/Yapay-Zeka-Destekli-Gorev-Takip-Sistemi) · AI assistant
+
+Teams assign tasks, track progress and ask follow-up questions about uploaded PDFs. The assistant remembers earlier messages in the conversation.
+
+<details>
+<summary>How the API and assistant work together</summary>
+
+<p>
+  <img src="assets/task-tracking.svg" width="100%" alt="Owners, managers and workers access a .NET 8 API connected to SQL Server and a Gemma 3n assistant.">
+</p>
+
+A C# and .NET 8 API manages tasks, reports and role-based access. A separate FastAPI service runs Gemma 3n and handles PDF questions.
+
+</details>
+
+## Tools I use
 
 <table>
-<tr>
-<td width="50%" valign="top">
-
-### [RAG-MU](https://github.com/MertUstun7/RAG-MU)
-
-**Multimodal Retrieval-Augmented Generation System**
-
-An end-to-end RAG platform for PDF, DOCX, PPTX, HTML, and web sources. It combines dense and sparse retrieval, reranks results, extracts text/tables/images, creates visual captions, and supports privacy-focused local LLM inference.
-
-`BGE-M3` `BM25` `CrossEncoder` `ChromaDB` `Docling` `Qwen2.5-VL` `Ollama` `FastAPI` `PostgreSQL` `Docker`
-
-</td>
-<td width="50%" valign="top">
-
-### [PupilAction](https://pupilaction.com.tr)
-
-**AI-Powered Interactive Children's Story Platform**
-
-A live generative AI product that creates safe, multilingual, choice-driven stories with scene images and multi-part audio narration. Built with a stateful multi-stage generation engine and production-grade validation, retry, safety, and continuity mechanisms.
-
-[View on the App Store](https://apps.apple.com/tr/app/pupilaction/id6761028316)
-
-`Python 3.13` `FastAPI` `LangGraph` `FLUX` `Gemini TTS` `PostgreSQL` `Docker`
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### Faceless Multimodal Emotion Recognition
-
-**TÜBİTAK 2209-A Research Project**
-
-A privacy-focused multimodal PyTorch model that predicts seven emotion classes from body, pose geometry, and scene context—without using facial imagery. The research pipeline includes face masking, pose-based head detection, multimodal attention, and data-leakage prevention.
-
-`PyTorch` `ConvNeXt-Base` `CLIP ViT-B/16` `MediaPipe` `OpenCV` `Transformer Fusion`
-
-</td>
-<td width="50%" valign="top">
-
-### [AI-Powered Task Tracking System](https://github.com/MertUstun7/Yapay-Zeka-Destekli-Gorev-Takip-Sistemi)
-
-**Task Management Backend with an AI Layer**
-
-A task management system with JWT authentication, scheduling, notifications, an interactive progress dashboard, and an LLM-powered assistant that maintains contextual continuity through session-based memory.
-
-`C#` `.NET Core` `Entity Framework` `REST API` `JWT` `JavaScript` `Python` `LLM`
-
-</td>
-</tr>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <img src="assets/computer-vision.svg" width="100%" alt="Object detection"><br>
+      <strong>Vision</strong><br>
+      <code>OpenCV</code> <code>CLIP</code>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <img src="assets/machine-learning.svg" width="100%" alt="Gradient descent"><br>
+      <strong>Training</strong><br>
+      <code>Python</code> <code>PyTorch</code>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <img src="assets/natural-language.svg" width="100%" alt="Attention between tokens"><br>
+      <strong>LLMs</strong><br>
+      <code>Ollama</code> <code>Gemma</code>
+    </td>
+  </tr>
 </table>
 
-## Technology stack
-
-### AI, Machine Learning & Computer Vision
-
-<p>
-  <img src="https://skillicons.dev/icons?i=python,pytorch,opencv,sklearn&theme=dark" alt="Python, PyTorch, OpenCV and scikit-learn" />
-</p>
-
-<p>
-  <img src="https://img.shields.io/badge/Hugging_Face-Transformers-FFD21E?style=flat-square&logo=huggingface&logoColor=000" alt="Hugging Face Transformers" />
-  <img src="https://img.shields.io/badge/Computer_Vision-Multimodal_Fusion-2563EB?style=flat-square" alt="Computer Vision and Multimodal Fusion" />
-  <img src="https://img.shields.io/badge/Architectures-ConvNeXt_%7C_CLIP_%7C_YOLOv8-7C3AED?style=flat-square" alt="ConvNeXt, CLIP and YOLOv8" />
-  <img src="https://img.shields.io/badge/Methods-Self_%26_Cross_Attention-DB2777?style=flat-square" alt="Self and Cross Attention" />
-</p>
-
-### LLM, RAG & Data
-
-<p>
-  <img src="https://img.shields.io/badge/LangGraph-Agentic_Workflows-1F2937?style=flat-square" alt="LangGraph" />
-  <img src="https://img.shields.io/badge/Ollama-Local_LLMs-000000?style=flat-square&logo=ollama&logoColor=white" alt="Ollama" />
-  <img src="https://img.shields.io/badge/Retrieval-BGE--M3_%2B_BM25-0EA5E9?style=flat-square" alt="BGE-M3 and BM25" />
-  <img src="https://img.shields.io/badge/Reranking-CrossEncoder-14B8A6?style=flat-square" alt="CrossEncoder reranking" />
-  <img src="https://img.shields.io/badge/Vector_DB-ChromaDB_%7C_Weaviate-8B5CF6?style=flat-square" alt="ChromaDB and Weaviate" />
-</p>
-
-### Backend, Databases & DevOps
-
-<p>
-  <img src="https://skillicons.dev/icons?i=fastapi,postgres,docker,githubactions,git&theme=dark" alt="FastAPI, PostgreSQL, Docker, GitHub Actions and Git" />
-</p>
-
-<p>
-  <img src="https://img.shields.io/badge/API-REST_%7C_WebSocket_%7C_SSE-009688?style=flat-square&logo=fastapi&logoColor=white" alt="REST, WebSocket and Server-Sent Events" />
-  <img src="https://img.shields.io/badge/Quality-Pytest_%7C_Ruff_%7C_MyPy-4B5563?style=flat-square" alt="Pytest, Ruff and MyPy" />
-  <img src="https://img.shields.io/badge/Security-CodeQL_%7C_Dependabot-24292F?style=flat-square&logo=github&logoColor=white" alt="CodeQL and Dependabot" />
-</p>
-
-## GitHub overview
-
-<p align="center">
-  <img
-    width="49%"
-    height="165"
-    src="https://github-stats-extended.vercel.app/api?username=MertUstun7&show_icons=true&hide_border=true&rank_icon=github&theme=transparent&title_color=38BDF8&icon_color=A78BFA&text_color=94A3B8&cache_seconds=86400"
-    alt="Mert Üstün's GitHub statistics"
-  />
-  <img
-    width="49%"
-    height="165"
-    src="https://github-stats-extended.vercel.app/api/top-langs?username=MertUstun7&layout=compact&hide_border=true&theme=transparent&title_color=38BDF8&text_color=94A3B8&langs_count=8&cache_seconds=86400"
-    alt="Most used languages"
-  />
-</p>
-
-## Current focus
-
-- Production-ready multimodal AI systems
-- Hybrid retrieval, reranking, and document intelligence
-- Privacy-preserving computer vision
-- Reliable LLM products with measurable quality and safety controls
-
-<p align="center">
-  <strong>Building AI systems that move beyond demos and work reliably in production.</strong>
-</p>
-
-<p align="center">
-  <a href="mailto:mertustun033@gmail.com">Email</a> •
-  <a href="https://www.linkedin.com/in/mert-ustun/">LinkedIn</a> •
-  <a href="https://github.com/MertUstun7">GitHub</a>
-</p>
+I deploy models with **FastAPI** and **Docker**, store data in **PostgreSQL** and run tests with **GitHub Actions**.

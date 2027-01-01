@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="960" height="320" viewBox="0 0 960 320" role="img" aria-labelledby="title description">
+  <title id="title">Mert Üstün | AI Engineer</title>
+  <desc id="description">Machine learning and computer vision. A pose estimation overlay tracks the joints of a sprinter.</desc>
+  <style>
+    .scan { opacity: 0; animation: scan 8s ease-in-out infinite }
+    .pose { animation: resolve 8s ease-in-out infinite }
+    @keyframes scan {
+      0%, 10% { transform: translateX(495px); opacity: 0 }
+      16%, 49% { opacity: .85 }
+      55%, 100% { transform: translateX(920px); opacity: 0 }
+    }
+    @keyframes resolve {
+      0%, 12%, 100% { opacity: .68 }
+      48%, 84% { opacity: 1 }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scan, .pose { animation: none }
+    }
+  </style>
+  <defs>
+    <linearGradient id="ground" x2="1" y2=".6">
+      <stop stop-color="#10363f"/>
+      <stop offset="1" stop-color="#071e26"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#42898e" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#42898e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam">
+      <stop stop-color="#b1f7ef" stop-opacity="0"/>
+      <stop offset="1" stop-color="#b1f7ef" stop-opacity=".21"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse" x="3" y="0">
+      <path d="M32 0H0V32" stroke="#95d1d8" stroke-width="1" opacity=".16" fill="none"/>
+    </pattern>
+    <pattern id="pixels" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#d8f5f1"/>
+    </pattern>
+    <pattern id="shadows" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#90c6cc"/>
+    </pattern>
+    <clipPath id="canvas"><rect width="960" height="320" rx="10"/></clipPath>
+    <clipPath id="capture"><path d="M515 32H899V288H515Z"/></clipPath>
+    <g id="joint">
+      <circle r="5" fill="#122f36" stroke="#ffb474" stroke-width="2"/>
+      <circle r="2" fill="#ffdbb8"/>
+    </g>
+    <path id="corner" d="M0 17V0H17"/>
+  </defs>
+
+  <g clip-path="url(#canvas)">
+    <rect width="960" height="320" fill="url(#ground)"/>
+    <ellipse cx="714" cy="155" rx="310" ry="252" fill="url(#light)"/>
+    <path d="M515 32H899V288H515Z" fill="url(#grid)"/>
+    <g fill="none" stroke="#88b7be" stroke-width="1.6">
+      <use xlink:href="#corner" transform="translate(515 32)"/>
+      <use xlink:href="#corner" transform="translate(899 32) scale(-1 1)"/>
+      <use xlink:href="#corner" transform="translate(515 288) scale(1 -1)"/>
+      <use xlink:href="#corner" transform="translate(899 288) scale(-1)"/>
+      <path d="M510 160h10m374 0h10M707 27v10m0 246v10"/>
+    </g>
+
+    <!-- Silhouette, with the limbs on the far side in a coarser screen. -->
+    <g fill="url(#shadows)">
+      <path d="M750 88Q773 71 791 92L823 120Q827 108 840 102L856 88
+               Q859 80 865 76L879 71Q886 70 881 76L875 80Q888 80 882 86
+               L870 95L862 97Q851 112 845 122L831 141Q825 148 817 144
+               L788 130Q767 120 751 106Z"/>
+      <path d="M680 151Q697 142 718 177Q702 201 674 211L641 235
+               Q635 244 624 243L594 240L552 225Q549 234 545 250
+               Q544 258 538 257Q531 256 533 240L535 225L532 214
+               Q531 209 539 207L555 210L585 210Q606 209 624 219
+               L651 183Q654 166 680 151Z"/>
+    </g>
+    <g fill="url(#pixels)">
+      <path d="M770 78L782 65Q780 59 784 52Q791 40 807 45Q819 48 819 58
+               L817 63L819 68L817 70L815 78L812 79L810 84Q808 88 798 85
+               L792 83L782 98Z"/>
+      <path d="M652 188Q659 163 684 150L701 131Q706 113 723 99L741 82
+               Q756 69 773 72L784 89Q783 106 768 119L743 139L724 168
+               L708 190Q687 188 669 201Z"/>
+      <path d="M755 78Q742 74 726 83Q704 80 680 90L662 94Q656 95 652 103
+               L636 120L621 144Q612 147 604 157L598 169Q597 175 606 167
+               L616 158L612 166Q615 169 624 157L628 150L649 135L669 116
+               Q689 115 711 107L739 107Q767 106 755 78Z"/>
+      <path d="M675 161Q691 144 720 152Q745 148 771 160L799 166
+               Q818 167 813 184L800 204Q797 224 780 239L768 256
+               Q779 265 795 268Q803 269 801 275Q785 282 759 273L747 271
+               Q739 268 745 259L756 250L769 218Q770 206 787 190
+               L746 191Q727 197 706 194L674 192Q661 181 675 161Z"/>
+    </g>
+
+    <!-- Pose landmarks and connections. -->
+    <g class="pose">
+      <g stroke="#ffac66" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M541 216L630 231L687 173L706 173L800 179L757 260"/>
+        <path d="M623 150L663 105L743 94L768 90L824 133L862 91"/>
+        <path d="M797 64L756 92L697 173"/>
+      </g>
+      <use xlink:href="#joint" x="541" y="216"/>
+      <use xlink:href="#joint" x="630" y="231"/>
+      <use xlink:href="#joint" x="687" y="173"/>
+      <use xlink:href="#joint" x="768" y="90"/>
+      <use xlink:href="#joint" x="824" y="133"/>
+      <use xlink:href="#joint" x="862" y="91"/>
+      <use xlink:href="#joint" x="623" y="150"/>
+      <use xlink:href="#joint" x="663" y="105"/>
+      <use xlink:href="#joint" x="743" y="94"/>
+      <use xlink:href="#joint" x="706" y="173"/>
+      <use xlink:href="#joint" x="800" y="179"/>
+      <use xlink:href="#joint" x="757" y="260"/>
+      <use xlink:href="#joint" x="797" y="64"/>
+    </g>
+    <g clip-path="url(#capture)">
+      <g class="scan">
+        <rect x="-64" y="32" width="64" height="256" fill="url(#beam)"/>
+        <path d="M0 32V288" stroke="#a9eee8" stroke-width="1.6"/>
+      </g>
+    </g>
+
+    <g font-family="'Segoe UI', Arial, sans-serif">
+      <path stroke="#ffb474" stroke-width="3" d="M55 70H87"/>
+      <text x="101" y="76" fill="#ffbd86" font-family="Consolas, monospace" font-size="19"
+            font-weight="bold" letter-spacing="3.2">AI ENGINEER</text>
+      <text x="49" y="181" fill="#f1f7f4" font-size="84" font-weight="700" letter-spacing="-4"
+            textLength="408" lengthAdjust="spacingAndGlyphs">Mert Üstün</text>
+      <text x="54" y="236" fill="#b4dde1" font-size="24" font-weight="500"
+            textLength="400" lengthAdjust="spacingAndGlyphs">Machine Learning · Computer Vision</text>
+    </g>
+  </g>
+</svg>
